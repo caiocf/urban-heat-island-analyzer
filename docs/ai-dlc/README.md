@@ -18,6 +18,32 @@ A apresentação original da AWS descreve três fases centrais: concepção, con
 
 O perfil determina quais etapas entram no plano. Por exemplo, **Classic** vai até construção e testes e geralmente dispensa Ideação e Operação. Os pontos de revisão e aprovação dependem do plano e da configuração escolhidos. Conferir o estado gravado ajuda a diferenciar uma fase planejada de uma etapa realmente executada. [Fases e etapas oficiais](https://awslabs.github.io/aidlc-workflows/guide/04-phases-and-stages/) · [Referência de cada etapa](https://awslabs.github.io/aidlc-workflows/reference/04-stages/)
 
+## Perfis de workflow com exemplos
+
+O perfil, chamado de `scope` no registro do AI-DLC, define quais etapas entram no plano e a profundidade padrão dos artefatos e testes. O quadro usa exemplos do analisador para mostrar como escolher. [Perfis oficiais do AI-DLC](https://awslabs.github.io/aidlc-workflows/guide/workflow-profiles/)
+
+| Perfil | Quando usar | Exemplo de trabalho |
+| --- | --- | --- |
+| **Classic** · `/aidlc classic` | Concepção e construção por unidades, até compilar e testar. | Definir requisitos, desenhar a arquitetura e construir o analisador Landsat em etapas. Foi o perfil usado neste projeto. |
+| **MVP** · `/aidlc mvp` | Primeira versão utilizável de um produto, com desenho e construção, sem fase de operação. | Entregar uma CLI que recebe um GeoTIFF de temperatura e exporta mapa, raster e resumo para os primeiros usuários. |
+| **Express** · `/aidlc express` | Mudança pequena e bem compreendida, com um caminho curto até o código e os testes. | Acrescentar um CSV com mínimo, média e máximo ao resumo da CLI. |
+| **PoC** · `/aidlc poc` | Verificar viabilidade técnica com o menor experimento útil. | Testar se a API M2M do USGS autoriza baixar os metadados de uma cena Landsat. |
+| **Feature** · `/aidlc feature` | Funcionalidade que precisa percorrer o ciclo até implantação e operação. | Adicionar mapas interativos a um serviço GeoAI em produção, com plano de deploy e acompanhamento. |
+| **Enterprise** · `/aidlc enterprise` | Trabalho de maior risco, com exigência de conformidade, auditoria ou evidência operacional. | Implantar uma plataforma geoespacial com dados restritos e controles verificáveis de acesso e rastreabilidade. |
+| **Bugfix** · `/aidlc bugfix` | Corrigir um defeito conhecido com verificação de regressão. | Corrigir um recorte que perde uma faixa de pixels na borda e testar o mesmo caso. |
+| **Refactor** · `/aidlc refactor` | Melhorar a estrutura do código preservando o comportamento. | Separar a leitura dos rasters da renderização, preservando os parâmetros e as saídas da CLI. |
+| **Infra** · `/aidlc infra` | Trabalhar em ambientes, infraestrutura como código ou base de implantação. | Provisionar o ambiente de execução de um serviço que publica mapas. |
+| **Security Patch** · `/aidlc security-patch` | Tratar uma vulnerabilidade específica. | Atualizar uma dependência afetada por um CVE e verificar se a leitura dos GeoTIFFs continua funcionando. |
+| **Workshop** · `/aidlc workshop` | Conduzir uma atividade prática em grupo com facilitação. | Dividir um lab GeoAI em equipes de descoberta de cenas, processamento e visualização. |
+
+**Como escolher entre Classic, MVP e PoC.** Use **Classic** para acompanhar requisitos, desenho e implementação por unidades, como no percurso deste repositório. Use **MVP** quando o objetivo for entregar um primeiro recorte utilizável a alguém. Comece com **PoC** quando uma dúvida técnica, como o acesso aos pixels Landsat, ainda puder inviabilizar a entrega.
+
+Para iniciar com um perfil, informe-o junto da intenção no chat do Kiro. Por exemplo:
+
+```text
+/aidlc poc Verifique se consigo consultar as opções de download de uma cena Landsat conhecida pela API M2M do USGS. Registre a evidência de sucesso ou o ponto de falha.
+```
+
 ## Instalar e iniciar no Kiro
 
 1. Instale o Kiro IDE ou CLI e entre na sua conta. Para instalar o AI-DLC no macOS, Linux ou WSL, baixe e execute o instalador oficial. No Windows nativo, siga a versão PowerShell do guia. [Instalação oficial](https://awslabs.github.io/aidlc-workflows/guide/18-install-and-lifecycle/)
