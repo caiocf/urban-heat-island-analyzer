@@ -82,6 +82,8 @@ CLI · área opcional por --bbox ou --geojson
 
 Os módulos de OpenStreetMap e detecção H3 já existem. A integração planejada liga esses módulos ao raster de temperatura para gerar o mapa H3 e as ilhas em GeoJSON. A busca global por embeddings é uma etapa posterior. [Nota de encerramento e ponto de retomada](docs/encerramento.md)
 
+Para comparar os dois fluxos, veja também o [diagrama da arquitetura do projeto final do curso](docs/encerramento.md#arquitetura-do-projeto-final-do-curso).
+
 ## O projeto precisa de IA para rodar?
 
 **O fluxo de temperatura e detecção usa cálculo geoespacial.** Ler as bandas Landsat, calcular a LST, cruzar com o OpenStreetMap, agregar em H3 e agrupar células quentes são operações executadas por código. Kiro e AI-DLC foram usados no desenvolvimento. Os MCPs funcionam como adaptadores para ferramentas e serviços. Eles podem ser usados pela CLI sem abrir um chat.

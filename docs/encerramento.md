@@ -2,6 +2,21 @@
 
 O Urban Heat Island Analyzer fica publicado como uma implementação parcial do projeto final do curso **Kiro for GeoAI — Spec-Driven Geospatial Development**. A versão de encerramento permite importar um GeoTIFF de temperatura da superfície em Celsius, escolher a área e gerar um mapa, um GeoTIFF de saída e um resumo pela CLI. O exemplo validado usa a passagem de 2 de setembro de 2025 do Landsat 8 no entorno do Ibirapuera, em São Paulo. Há também uma demonstração sintética para rodar offline. O autor registrou o consumo de 722 créditos Kiro durante o desenvolvimento com AI-DLC. [Curso na AWS Skill Builder](https://skillbuilder.aws/learn/VRAF2S2B2V/kiro-for-geoai--specdriven-geospatial-development-portugus/CK32YEJ78R) · [Exemplo no README](../README.md#gerar-o-mapa-real-pela-cli) · [Amostras reais e fontes](../examples/sao-paulo-landsat/)
 
+## Arquitetura do projeto final do curso
+
+Este diagrama resume a arquitetura de exemplo da lição **Criação de uma aplicação GeoAI Completa**. A busca da cena Landsat e a consulta ao OpenStreetMap partem da mesma área de interesse e podem ser feitas em paralelo. [Curso na AWS Skill Builder](https://skillbuilder.aws/learn/VRAF2S2B2V/kiro-for-geoai--specdriven-geospatial-development-portugus/CK32YEJ78R)
+
+```text
+Área de interesse
+  → Landsat (geo-stac) + uso do solo e edificações (geo-vector)
+  → Temperatura da superfície (geo-raster)
+  → Cruzamento com cobertura do solo (geo-ops)
+  → Agregação em células H3 (geo-index)
+  → Agrupamento DBSCAN via DuckDB (geo-query)
+  → Embeddings Clay v1.5 e busca global de padrões semelhantes
+  → Mapa H3, ilhas classificadas e relatório de mitigação
+```
+
 ## Comparação com o projeto final do curso
 
 | Tema | Projeto final do curso | Estado nesta versão |
