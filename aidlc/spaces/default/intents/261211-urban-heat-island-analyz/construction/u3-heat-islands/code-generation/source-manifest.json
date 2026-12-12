@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-heat-islands",
+  "version": 1,
+  "writes": [
+    {"path": "src/urban_heat_island/heat_islands.py"},
+    {"path": "src/urban_heat_island/config.py"},
+    {"path": "src/urban_heat_island/wiring.py"},
+    {"path": "pyproject.toml"},
+    {"path": "requirements.lock"},
+    {"path": "tests/test_heat_islands.py"},
+    {"path": "tests/test_heat_islands_properties.py"},
+    {"path": "README.md"},
+    {"path": ".hypothesis/"}
+  ]
+}

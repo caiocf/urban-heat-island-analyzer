@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-104.99, 39.75], [-104.98, 39.75], [-104.98, 39.76], [-104.99, 39.76], [-104.99, 39.75]]]
+      },
+      "properties": {"landuse": "residential", "osm_type": "way", "osm_id": 101}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-104.985, 39.765], [-104.975, 39.765], [-104.975, 39.77], [-104.985, 39.77], [-104.985, 39.765]]]
+      },
+      "properties": {"leisure": "park", "osm_type": "way", "osm_id": "102"}
+    },
+    {
+      "type": "Feature",
+      "id": "relation/55",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-104.97, 39.76], [-104.965, 39.76], [-104.965, 39.765], [-104.97, 39.765], [-104.97, 39.76]]]
+      },
+      "properties": {"natural": "water"}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-104.98, 39.77]},
+      "properties": {"amenity": "cafe", "osm_type": "node", "osm_id": 7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-104.99, 39.77], [-104.985, 39.77], [-104.985, 39.775], [-104.99, 39.775], [-104.99, 39.77]]]
+      },
+      "properties": {"landuse": "industrial", "source": "overture"}
+    }
+  ]
+}

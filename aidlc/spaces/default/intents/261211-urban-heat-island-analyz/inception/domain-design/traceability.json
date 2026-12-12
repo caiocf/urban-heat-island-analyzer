@@ -1,0 +1,15 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": ["US9.1", "US1.1", "US2.1", "US3.1", "US4.1", "US5.1", "US6.1", "US7.1", "US8.1"],
+  "coverage": [
+    { "id": "US1.1", "status": "OK", "target": "AreaOfInterest, AreaDefinition" },
+    { "id": "US2.1", "status": "OK", "target": "LandsatSceneSelector, SceneSelection" },
+    { "id": "US3.1", "status": "OK", "target": "LstCalculator, LstRaster, PipelineCli, OutputWriter, ExecutionSummary" },
+    { "id": "US4.1", "status": "OK", "target": "LandCoverProvider, LandCoverLayer" },
+    { "id": "US5.1", "status": "OK", "target": "HeatIslandDetector, HeatCell, HeatIsland" },
+    { "id": "US6.1", "status": "OK", "target": "OutputWriter, HeatCell" },
+    { "id": "US7.1", "status": "OK", "target": "SimilaritySearch, IslandEmbedding, SimilarMatch, PipelineCli, OutputWriter, RunReport" },
+    { "id": "US8.1", "status": "OK", "target": "PipelineCli, OutputWriter, MitigationAdvisor, MitigationSuggestion, RunReport" },
+    { "id": "US9.1", "status": "OK", "target": "RunContext, RunRecord, DependencyStatus" }
+  ]
+}

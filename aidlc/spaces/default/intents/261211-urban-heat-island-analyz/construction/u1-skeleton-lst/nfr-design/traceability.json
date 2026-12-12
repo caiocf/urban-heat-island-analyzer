@@ -1,0 +1,33 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-skeleton-lst",
+  "upstream_ids": [
+    "NFR5.1", "NFR5.2", "NFR5.3", "NFR3.8", "NFR5.4", "NFR6.1", "NFR6.2", "NFR3.1", "NFR3.2",
+    "NFR8.1", "NFR3.3", "NFR3.4", "NFR3.5", "NFR3.6", "NFR8.2", "NFR8.3", "NFR1.1", "NFR1.2",
+    "NFR1.3", "NFR2.1", "NFR2.2", "NFR5.5"
+  ],
+  "coverage": [
+    { "id": "NFR5.1", "status": "OK", "target": "RunContext.step() com relógio monotônico (performance-design.md)" },
+    { "id": "NFR5.2", "status": "OK", "target": "Tempos do corte registrados no resumo, sem teste de tempo (performance-design.md)" },
+    { "id": "NFR5.3", "status": "OK", "target": "resilience.call_with_policy envolvendo httpx, MCP e leituras rasterio (reliability-design.md)" },
+    { "id": "NFR3.8", "status": "OK", "target": "rasterio.Env em escopo de bloco, TLS e depuração verificados na inicialização, redação do GDAL (security-design.md)" },
+    { "id": "NFR5.4", "status": "OK", "target": "Pico de memória por getrusage em counts.peak_memory_mb, aviso sem falha (performance-design.md)" },
+    { "id": "NFR6.1", "status": "OK", "target": "PNG com legenda em °C e unidade em todas as saídas (performance-design.md)" },
+    { "id": "NFR6.2", "status": "OK", "target": "float64 no cálculo, float32 gravado (performance-design.md)" },
+    { "id": "NFR3.1", "status": "OK", "target": "SensitiveValue lido pelo RunContext (security-design.md)" },
+    { "id": "NFR3.2", "status": "OK", "target": "gitignore, detect-secrets e .env.example só com nomes (security-design.md, scalability-design.md)" },
+    { "id": "NFR8.1", "status": "OK", "target": "gitignore do repositório, gitignore interno da saída e check-added-large-files (scalability-design.md)" },
+    { "id": "NFR3.3", "status": "OK", "target": "módulo redaction e filtro de log (security-design.md)" },
+    { "id": "NFR3.4", "status": "OK", "target": "verificação TLS padrão e falha na inicialização se desligada (security-design.md)" },
+    { "id": "NFR3.5", "status": "OK", "target": "validadores únicos na borda (security-design.md)" },
+    { "id": "NFR3.6", "status": "OK", "target": "arquivo de bloqueio com hashes e pip-audit (security-design.md)" },
+    { "id": "NFR8.2", "status": "OK", "target": "leitura só da janela das quatro bandas (performance-design.md)" },
+    { "id": "NFR8.3", "status": "OK", "target": "sem limite fixo, memória medida (scalability-design.md)" },
+    { "id": "NFR1.1", "status": "OK", "target": "float64, ordem fixa, sem threads e comparação byte a byte (reliability-design.md)" },
+    { "id": "NFR1.2", "status": "OK", "target": "write_atomic com temporário e os.replace (reliability-design.md)" },
+    { "id": "NFR1.3", "status": "OK", "target": "remoção do PNG antigo e run_id no PNG (reliability-design.md)" },
+    { "id": "NFR2.1", "status": "OK", "target": "record_provenance em cada fonte e cálculo (observability-design.md)" },
+    { "id": "NFR2.2", "status": "OK", "target": "falha nomeando a dependência, sem fallback automático (reliability-design.md)" },
+    { "id": "NFR5.5", "status": "OK", "target": "categorias repetíveis e não repetíveis em call_with_policy (reliability-design.md)" }
+  ]
+}

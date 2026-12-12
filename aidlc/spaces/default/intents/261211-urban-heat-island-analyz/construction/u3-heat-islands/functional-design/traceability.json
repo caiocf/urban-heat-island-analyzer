@@ -1,0 +1,18 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-heat-islands",
+  "upstream_ids": ["AC5.1.1","AC5.1.2","AC5.1.3","AC5.1.4","AC5.1.5","AC5.1.6","AC5.1.7","AC5.1.8"],
+  "coverage": [
+    { "id": "AC5.1.1", "status": "OK", "target": "BR7.1, BR7.2" },
+    { "id": "AC5.1.2", "status": "OK", "target": "BR7.4" },
+    { "id": "AC5.1.3", "status": "OK", "target": "BR7.4" },
+    { "id": "AC5.1.4", "status": "OK", "target": "BR7.5, BR7.6" },
+    { "id": "AC5.1.5", "status": "OK", "target": "BR7.7" },
+    { "id": "AC5.1.6", "status": "OK", "target": "BR7.8" },
+    { "id": "AC5.1.7", "status": "OK", "target": "BR7.9" },
+    { "id": "AC5.1.8", "status": "OK", "target": "BR7.3" }
+  ],
+  "reverse": [
+    { "id": "BR7.10", "status": "N/A", "target": "technical rule: precondition of contract C2, provenance and ADR-011 data origin" }
+  ]
+}

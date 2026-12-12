@@ -1,0 +1,36 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-product-lead-agent
+**Date:** 2026-12-11T04:29:05Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > US4.1 (Dependências, AC4.1.2) and US5.1 (Dependências, AC5.1.2) | US4.1 depends on the H3 cells of US5.1 to classify coverage, and US5.1 depends on US4.1 for the dominant coverage of each heat island. The dependency is circular, so neither story can be finished and tested alone, and the order line "US4.1 antes da classificação de cobertura" does not settle it. | Split the work so one direction holds. For example, keep US4.1 for retrieving and overlaying OSM data, and move the per-cell dominant-coverage classification (AC4.1.2 to AC4.1.4) into US5.1 or a separate story that depends on both. | Resolved (reviewer) |
+| R-02 | Major | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > Walking skeleton | The skeleton uses "uma saída básica de US8.1" and a "resultado legível", but no acceptance criterion defines that basic output. US8.1 depends on US5.1, US6.1 and US7.1, which the skeleton excludes. The word "legível" has no pass/fail test. | State which concrete output closes the skeleton (for example, a file with LST statistics for the area) and give it its own testable criterion in US3.1. Or state which US8.1 criteria apply to the skeleton without the later stories. | Resolved (reviewer) |
+| R-03 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > US5.1 AC5.1.6 and US8.1 | FR9.2 requires the report to omit mitigation suggestions and similarity search when there are fewer than 30 valid cells or zero standard deviation. AC5.1.6 only requires the report to say the threshold is unreliable. AC8.1.4 covers the omission only for the "no heat island" case. | Add to AC5.1.6 or AC8.1 that the report omits suggestions and similarity search in this case and says they do not apply. | Resolved (reviewer) |
+| R-04 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > US2.1 AC2.1.1 | FR2.8 requires the reference date and both windows to appear in the report. AC2.1.1 and AC2.1.2 mention only the window that supplied the scene. | Add that the report records the reference date and both windows. | Resolved (reviewer) |
+| R-05 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > US9.1 AC9.1.4 and AC9.1.5 | "Timeout" and "espera crescente e limitada" have no values, so QA cannot write a pass/fail test. AC9.1.5 omits that CI fails when coverage regresses (NFR4). | Either set the timeout and retry limit as parameters recorded in the configuration, or state that the values are decided at code generation. Add the CI failure condition to AC9.1.5. | Resolved (reviewer) |
+| R-06 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > US9.1 | US9.1 carries ten requirements across all stories (reproducibility, provenance, secrets, atomic writes, retries, CI quality). It is not Small and its criteria cannot be checked until all other stories exist. Atomic writes belong with US8.1 and retries with the network stories. | Keep it if the cross-cutting grouping is deliberate and say so. Otherwise move AC9.1.4 to the stories that write files or call the network. | Resolved (reviewer) |
+| R-07 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > US7.1 AC7.1.5 and US9.1 AC9.1.6 | The behavior when Clay v1.5, the base or the MCP is unavailable ("a pessoa é consultada", "para ou pede aprovação") leaves the exit code and the partial outputs open, which is requirements OQ5. The stories do not mark this as open, so a developer could read it as settled. | Name OQ5 in these criteria as a pending decision, or record the decision before implementation. | Resolved (reviewer) |
+| R-08 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > Visão geral, linha "Ordem de dependência" | A cadeia "US5.1 → US6.1 → US7.1 → US8.1" sugere que US7.1 depende de US6.1. As Dependências de US7.1 listam só US5.1. Quem planeja o Delivery Planning pode ler duas ordens diferentes. | Alinhar a linha de ordem com as Dependências de cada história, por exemplo "US5.1 → US6.1 e US5.1 → US7.1; US8.1 depende de US5.1, US6.1 e US7.1". | New |
+| R-09 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > Walking skeleton e AC3.1.5 | O resumo do corte deve trazer a data de referência e as janelas de busca. Esses dados são o conteúdo de AC2.1.6, mas a lista de critérios do corte vai só até AC2.1.5. AC3.1.5 também não diz o que acontece quando a área pequena fica sem pixel válido (por exemplo, toda mascarada por nuvem). Nesse caso a LST mínima, média e máxima não existem. | Incluir AC2.1.6 nos critérios do corte. Dizer em AC3.1.5 que, sem pixel válido, o corte falha com mensagem, ou como esses campos são preenchidos. | New |
+| R-10 | Minor | aidlc/spaces/default/intents/261211-urban-heat-island-analyz/inception/user-stories/stories.md > AC5.1.5 | FR5.5 pede a área da ilha em km², soma das áreas das células, arredondada a 6 casas decimais. É essa área que decide o ranking, e o arredondamento não aparece no critério. Duas implementações podem desempatar de forma diferente. | Citar na AC5.1.5 o cálculo da área em km² com arredondamento a 6 casas decimais antes da comparação. | New |
+
+> R-01 Reviewer note: A classificação de cobertura por célula passou para US5.1 (AC5.1.2, AC5.1.3). US4.1 termina na preparação dos dados (AC4.1.2) e declara não depender de US5.1. Em traceability.json, FR4.5, FR4.7 e FR4.8 apontam para US5.1 e FR4.4 para US4.1 e US5.1. Não há ciclo.
+
+> R-02 Reviewer note: AC3.1.5 define as saídas do corte: um PNG de LST em °C com legenda e unidade, e um resumo com campos listados. Define também a área pequena (0,05° por 0,05°, marcada como [assumption]) e o critério de falha. O corte é mensurável e exclui clustering, H3 e embeddings.
+
+> R-03 Reviewer note: AC5.1.8 omite as sugestões de mitigação e a busca de similaridade quando há menos de 30 células ou desvio padrão zero. AC8.1.4 repete a regra para o relatório.
+
+> R-04 Reviewer note: AC2.1.6 exige no relatório a data de referência, as duas janelas e qual forneceu a cena. AC8.1.2 faz o relatório referenciá-las.
+
+> R-05 Reviewer note: AC9.1.4 lista os cinco parâmetros de timeout e tentativas, configuráveis e documentados. AC9.1.5 faz o CI falhar abaixo de 80% de cobertura. Os valores padrão ficam para a geração de código, o que é aceitável.
+
+> R-06 Reviewer note: US9.1 declara de forma explícita que é transversal de propósito e que não é um módulo isolado.
+
+> R-07 Reviewer note: OQ5 aparece na seção de pendências, nas Dependências de US7.1 e US9.1, em AC7.1.5 e em AC9.1.6 como decisão ainda pendente. OQ2 (Clay v1.5, MCP e base global) também é nomeada.

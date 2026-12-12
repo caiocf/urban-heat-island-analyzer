@@ -1,0 +1,58 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API (exemplo de teste)",
+  "elements": [
+    {
+      "type": "way",
+      "id": 301,
+      "geometry": [
+        {"lat": 39.75, "lon": -104.99},
+        {"lat": 39.75, "lon": -104.98},
+        {"lat": 39.76, "lon": -104.98},
+        {"lat": 39.76, "lon": -104.99},
+        {"lat": 39.75, "lon": -104.99}
+      ],
+      "tags": {"landuse": "commercial"}
+    },
+    {
+      "type": "way",
+      "id": 302,
+      "geometry": [
+        {"lat": 39.77, "lon": -104.99},
+        {"lat": 39.77, "lon": -104.98}
+      ],
+      "tags": {"landuse": "grass"}
+    },
+    {
+      "type": "relation",
+      "id": 303,
+      "members": [
+        {
+          "type": "way",
+          "ref": 1,
+          "role": "outer",
+          "geometry": [
+            {"lat": 39.75, "lon": -104.97},
+            {"lat": 39.75, "lon": -104.96},
+            {"lat": 39.76, "lon": -104.96},
+            {"lat": 39.76, "lon": -104.97},
+            {"lat": 39.75, "lon": -104.97}
+          ]
+        },
+        {
+          "type": "way",
+          "ref": 2,
+          "role": "inner",
+          "geometry": [
+            {"lat": 39.753, "lon": -104.967},
+            {"lat": 39.753, "lon": -104.963},
+            {"lat": 39.757, "lon": -104.963},
+            {"lat": 39.757, "lon": -104.967},
+            {"lat": 39.753, "lon": -104.967}
+          ]
+        }
+      ],
+      "tags": {"type": "multipolygon", "natural": "water"}
+    }
+  ]
+}

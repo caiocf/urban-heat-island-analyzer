@@ -1,0 +1,15 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-similarity",
+  "upstream_ids": ["AC7.1.1","AC7.1.2","AC7.1.3","AC7.1.4","AC7.1.5"],
+  "coverage": [
+    { "id": "AC7.1.1", "status": "OK", "target": "BR8.1, BR8.2, BR8.3, BR8.4" },
+    { "id": "AC7.1.2", "status": "OK", "target": "BR8.6" },
+    { "id": "AC7.1.3", "status": "OK", "target": "BR8.4, BR8.6, BR8.9" },
+    { "id": "AC7.1.4", "status": "OK", "target": "BR8.2, BR8.5" },
+    { "id": "AC7.1.5", "status": "OK", "target": "BR8.2, BR8.5, BR8.7, BR8.8" }
+  ],
+  "reverse": [
+    { "id": "BR8.10", "status": "N/A", "target": "technical rule: ADR-011 labelled synthetic demo mode" }
+  ]
+}

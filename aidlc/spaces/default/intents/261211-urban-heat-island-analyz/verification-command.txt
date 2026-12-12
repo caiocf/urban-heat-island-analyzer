@@ -1,0 +1,1 @@
+.venv/bin/python -m pytest tests -m "not integration" --cov=urban_heat_island --cov-fail-under=80 -p no:cacheprovider -q

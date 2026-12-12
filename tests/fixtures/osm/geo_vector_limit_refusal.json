@@ -1,0 +1,3 @@
+{
+  "message": "ValidationError: request matches more than max_features=2000 features; use a narrower bbox or a layers filter"
+}

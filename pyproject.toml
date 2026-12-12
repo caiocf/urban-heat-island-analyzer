@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urban-heat-island-analyzer"
+version = "0.1.0"
+description = "Analisador de ilhas de calor urbanas: cena Landsat real, LST, PNG e resumo de execucao."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy",
+  "rasterio",
+  "pyproj",
+  "shapely",
+  "h3>=4,<5",
+  "matplotlib",
+  "httpx",
+  "mcp>=1,<2",
+  "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "hypothesis",
+  "black",
+  "ruff",
+  "pre-commit",
+  "pip-tools",
+]
+
+[project.scripts]
+uhi-analyzer = "urban_heat_island.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: teste com rede e credenciais reais (fora da suite padrao e da CI)",
+]
+
+[tool.coverage.run]
+source = ["urban_heat_island"]
+branch = false
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

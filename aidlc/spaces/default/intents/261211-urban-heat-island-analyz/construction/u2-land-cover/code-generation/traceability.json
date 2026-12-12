@@ -1,0 +1,19 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-land-cover",
+  "upstream_ids": ["AC4.1.1","AC4.1.2","AC4.1.3","BR6.1","BR6.2","BR6.4","BR6.3","BR6.5","BR6.6","BR6.7","BR6.8","BR6.9"],
+  "coverage": [
+    { "id": "AC4.1.1", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "AC4.1.2", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "AC4.1.3", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.1", "status": "OK", "target": "src/urban_heat_island/wiring.py" },
+    { "id": "BR6.2", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.4", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.3", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.5", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.6", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.7", "status": "OK", "target": "src/urban_heat_island/land_cover.py" },
+    { "id": "BR6.8", "status": "OK", "target": "src/urban_heat_island/adapters/vector_mcp.py" },
+    { "id": "BR6.9", "status": "OK", "target": "src/urban_heat_island/demo_synthetic.py" }
+  ]
+}

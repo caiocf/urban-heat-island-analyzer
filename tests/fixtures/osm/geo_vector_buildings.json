@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/201",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-104.989, 39.751], [-104.988, 39.751], [-104.988, 39.752], [-104.989, 39.752], [-104.989, 39.751]]]
+      },
+      "properties": {"building": "yes"}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-104.987, 39.751], [-104.986, 39.751], [-104.986, 39.752], [-104.987, 39.752], [-104.987, 39.751]]]
+      },
+      "properties": {"building": "house", "osm_type": "way", "osm_id": "202"}
+    }
+  ]
+}
