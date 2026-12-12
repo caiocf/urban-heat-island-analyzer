@@ -89,6 +89,8 @@ Os dois comandos usam o mesmo retângulo no entorno do Parque Ibirapuera, em Sã
 
 O [guia de execução local](docs/execucao-local.md) explica como configurar credenciais para uma execução real, o papel e os custos de cada MCP e como retomar o desenvolvimento com o AI-DLC.
 
+**Status de encerramento.** O projeto fica publicado como uma implementação parcial do lab, com uma demonstração reproduzível usando temperaturas Landsat reais. A [nota de encerramento](docs/encerramento.md) compara a entrega com o projeto final do curso e registra as pendências para quem quiser evoluir o código.
+
 ## Origem e experiência de desenvolvimento
 
 O projeto nasceu de um lab do curso [Kiro for GeoAI — Spec-Driven Geospatial Development (Português)](https://skillbuilder.aws/learn/VRAF2S2B2V/kiro-for-geoai--specdriven-geospatial-development-portugus/CK32YEJ78R), da AWS Skill Builder. O desenvolvimento usou o fluxo Classic do **AI-DLC**, com requisitos, desenho e construção registrados por unidade de trabalho no **Kiro**. O autor registrou o consumo de **722 créditos Kiro** até a interrupção.
