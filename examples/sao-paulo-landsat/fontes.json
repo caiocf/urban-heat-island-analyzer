@@ -1,0 +1,48 @@
+{
+  "areas_bbox_wgs84": {
+    "Ibirapuera": [
+      -46.675,
+      -23.605,
+      -46.635,
+      -23.565
+    ],
+    "Paulista": [
+      -46.668,
+      -23.578,
+      -46.642,
+      -23.549
+    ],
+    "Sé": [
+      -46.65,
+      -23.565,
+      -46.62,
+      -23.535
+    ]
+  },
+  "scenes": [
+    {
+      "item": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_219076_20250716_02_T1",
+      "scene": "LC08_L2SP_219076_20250716_02_T1",
+      "date_utc": "2025-07-16T13:04:11.563593Z",
+      "thermal_asset": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/219/076/LC08_L2SP_219076_20250716_20250726_02_T1/LC08_L2SP_219076_20250716_20250726_02_T1_ST_B10.TIF",
+      "qa_asset": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/219/076/LC08_L2SP_219076_20250716_20250726_02_T1/LC08_L2SP_219076_20250716_20250726_02_T1_QA_PIXEL.TIF"
+    },
+    {
+      "item": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_219076_20250902_02_T1",
+      "scene": "LC08_L2SP_219076_20250902_02_T1",
+      "date_utc": "2025-09-02T13:04:28.047577Z",
+      "thermal_asset": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/219/076/LC08_L2SP_219076_20250902_20250912_02_T1/LC08_L2SP_219076_20250902_20250912_02_T1_ST_B10.TIF",
+      "qa_asset": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/219/076/LC08_L2SP_219076_20250902_20250912_02_T1/LC08_L2SP_219076_20250902_20250912_02_T1_QA_PIXEL.TIF"
+    }
+  ],
+  "scale_kelvin": 0.00341802,
+  "offset_kelvin": 149,
+  "qa_pixel_excluded_bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

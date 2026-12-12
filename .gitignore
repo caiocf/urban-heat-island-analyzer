@@ -43,6 +43,7 @@ output/
 work/
 *.tif
 *.tiff
+!/examples/sao-paulo-landsat/*.tif
 .env
 .env.*
 !.env.example

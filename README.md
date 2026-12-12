@@ -15,6 +15,10 @@ Uma prefeitura poderia usar o mapa para localizar trechos quentes perto de escol
 
 ![Mapa de temperatura gerado pela demonstração com dados sintéticos](docs/demo-sintetica.png)
 
+## Amostra com dados Landsat reais
+
+A [amostra de São Paulo](examples/sao-paulo-landsat/) compara Ibirapuera, Paulista e Sé em duas passagens do Landsat 8. Ela usa a temperatura de superfície de nível 2 publicada pelo USGS, em uma demonstração separada da CLI de nível 1.
+
 ## Executar a demonstração
 
 Na raiz do projeto, com Python 3.12 instalado, use os comandos abaixo no macOS, Linux ou WSL. Depois da instalação, a demonstração roda offline e grava o mapa em `output/demo-synthetic/lst_temperature.png`.
