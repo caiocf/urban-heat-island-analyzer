@@ -62,6 +62,26 @@ A CLI recebe a área por parâmetros. Sem informar uma área, ela usa uma área 
 
 Os dois comandos usam o mesmo retângulo no entorno do Parque Ibirapuera, em São Paulo, e geram mapas com temperaturas sintéticas. Trocar a área muda o recorte da demonstração. Para obter temperaturas observadas pelo Landsat, siga a [configuração de acesso real](docs/execucao-local.md#3-validar-com-landsat-real).
 
+## Arquitetura do projeto
+
+```text
+CLI · área opcional por --bbox ou --geojson
+ │
+ ├─ GeoTIFF local em Celsius ── leitura e recorte ───────────┐
+ ├─ Landsat de nível 1 ── catálogo STAC ── bandas + LST ─────┤
+ └─ Demonstração ── bandas sintéticas + cálculo de LST ──────┤
+                                                             ▼
+                                             Raster de temperatura
+                                                             │
+                                            PNG, GeoTIFF, resumo e log
+```
+
+- **GeoTIFF local:** a CLI importa temperaturas já calculadas e gera o mapa sem rede. Esse é o fluxo verificado com dados reais do Ibirapuera.
+- **Landsat de nível 1:** a busca usa `geo-stac` ou o cliente STAC direto. O cálculo usa Rasterio/GDAL e os coeficientes da cena. A busca real foi validada, e o download autenticado dos pixels continua pendente.
+- **Demonstração:** a CLI gera bandas localmente e exercita o cálculo com dados sintéticos identificados nas saídas.
+
+Os módulos de OpenStreetMap e detecção H3 já existem. A integração planejada liga esses módulos ao raster de temperatura para gerar o mapa H3 e as ilhas em GeoJSON. A busca global por embeddings é uma etapa posterior. [Nota de encerramento e ponto de retomada](docs/encerramento.md)
+
 ## O projeto precisa de IA para rodar?
 
 **O fluxo de temperatura e detecção usa cálculo geoespacial.** Ler as bandas Landsat, calcular a LST, cruzar com o OpenStreetMap, agregar em H3 e agrupar células quentes são operações executadas por código. Kiro e AI-DLC foram usados no desenvolvimento. Os MCPs funcionam como adaptadores para ferramentas e serviços. Eles podem ser usados pela CLI sem abrir um chat.
