@@ -35,6 +35,21 @@ O [GeoJSON de exemplo](area-exemplo.geojson) descreve o mesmo retângulo no ento
 .venv/bin/python -m pytest -m "not integration" -p no:cacheprovider
 ```
 
+### Usar um GeoTIFF real de temperatura
+
+O exemplo abaixo usa um recorte do entorno do **Ibirapuera, em São Paulo**, da passagem de **02/09/2025**. O arquivo contém dados Landsat 8 Collection 2 Level-2 convertidos para Celsius e com a máscara de qualidade já aplicada. O comando pode ser reproduzido offline depois de instalar o analisador.
+
+```bash
+.venv/bin/uhi-analyzer \
+  --temperature-geotiff examples/sao-paulo-landsat/2025-09-02-ibirapuera.tif \
+  --area-name "Ibirapuera, São Paulo" \
+  --output-dir output/ibirapuera-real-cli
+```
+
+Abra `output/ibirapuera-real-cli/lst_temperature.png`. O título indica a área e a data da aquisição. As cores mais claras indicam temperaturas de superfície mais altas nesta imagem. O resumo identifica a cena e a origem real dos dados, e o GeoTIFF em `work/<run_id>/lst_celsius.tif` preserva a grade e a máscara da entrada quando você usa a extensão inteira. O teste verificou **20.850 pixels válidos**, com temperaturas de **23,21 a 34,50 °C** e média de **28,39 °C**.
+
+Se quiser limitar a análise ao interior do raster, acrescente `--bbox OESTE SUL LESTE NORTE` ou `--geojson ARQUIVO`. Sem essas opções, a CLI usa todo o GeoTIFF. Se a área informada extrapolar o raster, a CLI analisa apenas a interseção. O arquivo deve ter uma banda, sistema de coordenadas definido, grade orientada ao norte e metadados com a unidade Celsius. Para usar o produto bruto ST_B10, converta os valores digitais e trate a máscara de qualidade antes de importá-lo. [Recortes e referências](../examples/sao-paulo-landsat/)
+
 ## 2. Instalar o Power Pack para usar MCP
 
 MCP permite que a aplicação acione ferramentas de outro processo. O analisador usa o [Geospatial Kiro Power Pack](https://github.com/aws-samples/sample-geospatial-kiro-power-pack) por entrada e saída padrão. Ele inicia o processo quando precisa da ferramenta, então o aplicativo Kiro pode ficar fechado.
@@ -94,7 +109,9 @@ As opções hospedadas da tabela pertencem ao Power Pack e não foram implementa
 
 ## 3. Validar com Landsat real
 
-**Validação pendente.** A sonda encontrou uma cena no catálogo público via `geo-stac`. A geração de uma credencial e o download autenticado do MTL e dos pixels ainda não foram testados. O passo a passo abaixo descreve o fluxo que o código espera.
+Veja o [passo a passo ilustrado de conta ERS, acesso M2M e download manual no EarthExplorer](acesso-usgs.md).
+
+**Validação pendente.** A sonda encontrou uma cena no catálogo público via `geo-stac`. O token foi gerado e autenticou na API M2M. O download autenticado do MTL e dos pixels pela CLI segue sem validação. O passo a passo abaixo descreve o fluxo que o código espera.
 
 1. Crie sua conta no [cadastro do USGS EROS Registration System](https://ers.cr.usgs.gov/register). Entre no [portal ERS](https://ers.cr.usgs.gov/) e procure **Access Tokens** para gerar um **Application Token**. A documentação oficial do token descreve o uso na API M2M. A aceitação desse token como Bearer nos ativos do LandsatLook é o que a sonda deste projeto ainda precisa verificar. [Documentação do token USGS](https://www.usgs.gov/media/files/m2m-application-token-documentation)
 2. Na raiz do analisador, se ainda não existir um `.env`, execute `cp .env.example .env`. Abra `.env` localmente e preencha a linha abaixo com o valor gerado. O arquivo que vai ao GitHub é o [modelo sem credencial](../.env.example). O `.gitignore` exclui o `.env` local.
@@ -115,6 +132,10 @@ output/setup-local/analyzer/bin/uhi-analyzer --config output/setup-local/mcp.tom
 A sonda deve localizar uma cena, ler os coeficientes MTL e baixar uma janela de 16 × 16 pixels. Um redirecionamento para login indica que o acesso aos ativos ainda precisa ser resolvido. Se nenhuma cena atender à cobertura e ao limite de nuvens, confira a área e a data de referência. A integração Landsat autenticada segue pendente de validação.
 
 ### Referências para evoluir as integrações
+
+Para testar apenas a autenticação M2M, solicite acesso no ERS e preencha `USGS_USERNAME` e `USGS_TOKEN` no `.env` local. Rode `output/setup-local/analyzer/bin/python scripts/check-usgs-m2m.py` na raiz, ou use `.venv/bin/python` se instalou sem o setup. O script consulta a permissão de download pela API oficial e encerra a sessão. Um login bem-sucedido confirma a credencial da API M2M. O caminho de download da CLI ainda precisa ser integrado a essa API. [Documentação do token M2M](https://www.usgs.gov/media/files/m2m-application-token-documentation)
+
+Em uma verificação real, o endpoint `login-token` aceitou a credencial e o endpoint `permissions` retornou uma lista sem a permissão `download`. A obtenção dos arquivos via M2M ficou pendente. No perfil ERS, use **Access Request → Request Access → M2M API** e aguarde a aprovação antes de repetir o teste. [Instrução oficial para solicitar acesso](https://www.usgs.gov/faqs/how-can-i-bulk-download-usgs-earth-resources-observation-and-science-eros-products)
 
 - **Landsat autenticado.** Use a documentação de acesso aos produtos e o suporte EROS para verificar qual credencial o endpoint dos ativos aceita. Registre o resultado da sonda e, se a autenticação atual não funcionar, avalie a API M2M como caminho de evolução. [Acesso a dados Landsat](https://www.usgs.gov/landsat-missions/landsat-data-access) · [Suporte EROS](https://www.usgs.gov/centers/eros/science/eros-user-services)
 - **Embeddings com Clay.** O exemplo local do Power Pack é o ponto de partida para verificar pesos, dados de entrada e compatibilidade com o índice. Se o backend escolhido precisar acessar recursos autenticados do Hugging Face, crie sua conta e um token de leitura e disponibilize-o como `HF_TOKEN` no ambiente do servidor que o utiliza. Esse backend e essa credencial ainda não foram integrados nem testados no analisador. [Exemplo Clay local](https://github.com/aws-samples/sample-geospatial-kiro-power-pack/tree/main/examples/clay-local-backend) · [Cadastro Hugging Face](https://huggingface.co/join) · [Criação de tokens](https://huggingface.co/settings/tokens)
@@ -188,7 +209,7 @@ Retomar com um agente do Kiro pode consumir créditos conforme a conta e o plano
 .venv/bin/uhi-analyzer --geojson area.geojson --config config.toml
 ```
 
-Opções: `--bbox OESTE SUL LESTE NORTE`, `--geojson ARQUIVO` (exclusivo com `--bbox`), `--reference-date AAAA-MM-DD`, `--config ARQUIVO`, `--output-dir DIRETORIO` (padrão `./output`), `--demo-synthetic`. Precedência: CLI, depois TOML, depois padrão. Segredos não são aceitos no TOML.
+Opções: `--temperature-geotiff ARQUIVO` para um raster de temperatura local, `--area-name NOME` para identificá-lo no mapa, `--bbox OESTE SUL LESTE NORTE`, `--geojson ARQUIVO` (exclusivo com `--bbox`), `--reference-date AAAA-MM-DD`, `--config ARQUIVO`, `--output-dir DIRETORIO` (padrão `./output`), `--demo-synthetic`. Precedência: CLI, depois TOML, depois padrão. Segredos não são aceitos no TOML.
 
 A cena é a mais recente com menos de 20% de nuvens e que cobre toda a área, na janela de 16 dias; sem cena, a de 30 dias. Sem cena nas duas, a execução falha informando área, datas e limite.
 

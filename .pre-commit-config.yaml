@@ -19,4 +19,4 @@ repos:
     hooks:
       - id: check-added-large-files
         args: ["--maxkb=500"]
-        exclude: ^\.kiro/tools/aidlc-(init|lib|orchestrate|unit|utility)\.ts$
+        exclude: ^(\.kiro/tools/aidlc-(init|lib|orchestrate|unit|utility)\.ts|docs/videos/demo-ibirapuera-cli-real\.mp4)$

@@ -37,7 +37,7 @@ _INSECURE_KEYS = frozenset({"verify", "verify_tls", "verify_ssl", "insecure", "t
 
 DEFAULT_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 
-AreaOrigin = Literal["default", "cli_bbox", "cli_geojson", "config"]
+AreaOrigin = Literal["default", "cli_bbox", "cli_geojson", "config", "local_raster"]
 Backend = Literal["mcp", "direct"]
 VectorBackend = Literal["mcp", "overpass"]
 

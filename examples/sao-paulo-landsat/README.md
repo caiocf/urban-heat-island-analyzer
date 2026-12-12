@@ -10,4 +10,4 @@ As fontes são produtos oficiais USGS Landsat Collection 2 Level‑2, acessados 
 - [Identificadores, fontes e coordenadas dos recortes](fontes.json)
 - Os seis GeoTIFFs pequenos nesta pasta são recortes derivados, com NoData igual a `-9999`.
 
-O produto de nível 2 já traz a estimativa de temperatura da superfície processada pelo USGS. A amostra foi preparada em uma demonstração separada da CLI, cujo fluxo calcula temperatura a partir de cenas de nível 1. As duas datas são observações pontuais e as temperaturas se referem à superfície.
+O produto de nível 2 já traz a estimativa de temperatura da superfície processada pelo USGS. A CLI importa esses recortes com `--temperature-geotiff` e gera mapa, resumo e GeoTIFF. O cálculo a partir de cenas de nível 1 é um fluxo separado. [Execute o exemplo do Ibirapuera](../../docs/execucao-local.md#usar-um-geotiff-real-de-temperatura) As duas datas são observações pontuais e as temperaturas se referem à superfície.

@@ -22,6 +22,7 @@ from urban_heat_island.aoi import AreaDefinition, DateWindow
 from urban_heat_island.constants import DATA_ORIGIN_REAL, DATA_ORIGIN_SYNTHETIC, SYNTHETIC_LABEL
 from urban_heat_island.context import ProvenanceEntry, RunContext
 from urban_heat_island.errors import PipelineStageError
+from urban_heat_island.local_temperature import LOCAL_METHOD_NOTE, LocalTemperature
 from urban_heat_island.lst import LstRaster
 from urban_heat_island.outcome import ExecutionOutcome
 from urban_heat_island.redaction import redact_text
@@ -83,6 +84,7 @@ class ExecutionSummary:
     data_origin: str
     counts: Mapping[str, int | float] = field(default_factory=dict)
     provenance: Sequence[ProvenanceEntry] = ()
+    area_name: str | None = None
 
 
 # --- escrita atomica ---------------------------------------------------------------------------
@@ -122,6 +124,7 @@ def render_summary(summary: ExecutionSummary) -> str:
     lines: list[str] = ["# Resumo de execução", ""]
     if summary.data_origin == DATA_ORIGIN_SYNTHETIC:
         lines += [f"> **{SYNTHETIC_LABEL}**", ""]
+    area_label = [f"- `area_name`: {summary.area_name}"] if summary.area_name else []
     lines += [
         f"- `summary_id`: {summary.summary_id}",
         f"- `run_id`: {summary.run_id}",
@@ -132,6 +135,7 @@ def render_summary(summary: ExecutionSummary) -> str:
         "",
         "## Área e cena",
         "",
+        *area_label,
         "- `area_bbox` (oeste, sul, leste, norte; WGS84): "
         + ", ".join(f"{v:.6f}" for v in summary.area_bbox),
         f"- `scene_id`: {_opt(summary.scene_id)}",
@@ -209,15 +213,19 @@ def render_png(
     area_bbox: tuple[float, float, float, float],
     run_id: str,
     data_origin: str,
+    area_name: str | None = None,
 ) -> bytes:
     """BR5.3: 1200 por 900 px, legenda `LST (°C)`, pixels mascarados transparentes."""
     with rasterio.open(lst.pixel_grid_ref) as src:
         data = src.read(1).astype("float64")
         bounds = src.bounds
+        coordinate_unit = "graus" if src.crs.is_geographic else src.crs.linear_units
     masked = np.ma.masked_equal(data, lst.nodata_value)
     cmap = colormaps["inferno"].with_extremes(bad=(0.0, 0.0, 0.0, 0.0))
     synthetic = data_origin == DATA_ORIGIN_SYNTHETIC
     title = png_title(scene_id, acquired_at, data_origin)
+    if area_name:
+        title = f"{area_name}\n{title}"
     figure = Figure(figsize=(PNG_SIZE_PX[0] / PNG_DPI, PNG_SIZE_PX[1] / PNG_DPI), dpi=PNG_DPI)
     axes = figure.subplots()
     image = axes.imshow(
@@ -227,14 +235,16 @@ def render_png(
         interpolation="nearest",
     )
     axes.set_title(title, color="#b00020" if synthetic else "black", fontsize=13)
-    axes.set_xlabel(f"x ({lst.crs}, m)")
-    axes.set_ylabel(f"y ({lst.crs}, m)")
+    axes.set_xlabel(f"x ({lst.crs}, {coordinate_unit})")
+    axes.set_ylabel(f"y ({lst.crs}, {coordinate_unit})")
     figure.colorbar(image, ax=axes, label="LST (°C)")
     footer = png_footer(area_bbox, run_id, data_origin)
     figure.text(
         0.5, 0.012, footer, ha="center", fontsize=9, color="#b00020" if synthetic else "gray"
     )
-    figure.subplots_adjust(left=0.1, right=0.95, top=0.9 if synthetic else 0.93, bottom=0.1)
+    figure.subplots_adjust(
+        left=0.1, right=0.95, top=0.9 if synthetic or area_name else 0.93, bottom=0.1
+    )
     buffer = io.BytesIO()
     figure.savefig(
         buffer,
@@ -284,6 +294,7 @@ class OutputWriter:
         failure: PipelineStageError | None,
         data_origin: str,
         windows: tuple[DateWindow, DateWindow] | None = None,
+        local: LocalTemperature | None = None,
     ) -> WriteResult:
         scene_origin = None if scene is None else scene.data_origin
         if DATA_ORIGIN_SYNTHETIC in (data_origin, scene_origin) and not self._allow_synthetic:
@@ -300,14 +311,16 @@ class OutputWriter:
         notes: list[str] = []
         files: list[Path] = []
         try:
-            if outcome.category == "success" and lst is not None and scene is not None:
+            source = local if local is not None else scene
+            if outcome.category == "success" and lst is not None and source is not None:
                 png = render_png(
                     lst,
-                    scene_id=scene.scene_id,
-                    acquired_at=scene.acquired_at,
+                    scene_id=source.scene_id,
+                    acquired_at=source.acquired_at,
                     area_bbox=area.bbox,
                     run_id=ctx.run_id,
                     data_origin=data_origin,
+                    area_name=local.area_name if local else None,
                 )
                 write_atomic(png_path, png)
                 files.append(png_path)
@@ -325,7 +338,17 @@ class OutputWriter:
         if lst is not None:
             files.append(lst.pixel_grid_ref)
         summary = self._build_summary(
-            outcome, ctx, area, reference_date, scene, lst, failure, data_origin, files, windows
+            outcome,
+            ctx,
+            area,
+            reference_date,
+            scene,
+            lst,
+            failure,
+            data_origin,
+            files,
+            windows,
+            local,
         )
         try:
             write_atomic(summary_path, render_summary(summary))
@@ -346,6 +369,7 @@ class OutputWriter:
         data_origin: str,
         files: Sequence[Path],
         windows: tuple[DateWindow, DateWindow] | None,
+        local: LocalTemperature | None = None,
     ) -> ExecutionSummary:
         failure_message = None
         failure_stage = None
@@ -357,11 +381,12 @@ class OutputWriter:
         elif outcome.detail_status == "no_valid_pixels":
             failure_stage = outcome.stage
             failure_message = "nenhum pixel válido na janela da área (nuvens, sombra, fora da área)"
+        source = local if local is not None else scene
         return ExecutionSummary(
             summary_id=f"summary-{ctx.run_id}",
             run_id=ctx.run_id,
-            scene_id=None if scene is None else scene.scene_id,
-            acquired_at=None if scene is None else scene.acquired_at,
+            scene_id=None if source is None else source.scene_id,
+            acquired_at=None if source is None else source.acquired_at,
             reference_date=reference_date,
             initial_window=scene.initial_window if scene else (windows[0] if windows else None),
             fallback_window=scene.fallback_window if scene else (windows[1] if windows else None),
@@ -382,10 +407,11 @@ class OutputWriter:
             timeout_policy=ctx.timeout_policy,
             retry_policy=ctx.retry_policy,
             total_duration_seconds=ctx.total_duration_seconds(),
-            method_note=METHOD_NOTE,
+            method_note=LOCAL_METHOD_NOTE if local else METHOD_NOTE,
             data_origin=data_origin if data_origin else DATA_ORIGIN_REAL,
             counts=dict(ctx.record.counts),
             provenance=tuple(ctx.record.provenance_entries),
+            area_name=local.area_name if local else None,
         )
 
     @staticmethod

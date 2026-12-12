@@ -17,7 +17,22 @@ Uma prefeitura poderia usar o mapa para localizar trechos quentes perto de escol
 
 ## Amostra com dados Landsat reais
 
-A [amostra de São Paulo](examples/sao-paulo-landsat/) compara Ibirapuera, Paulista e Sé em duas passagens do Landsat 8. Ela usa a temperatura de superfície de nível 2 publicada pelo USGS, em uma demonstração separada da CLI de nível 1.
+A [amostra de São Paulo](examples/sao-paulo-landsat/) compara Ibirapuera, Paulista e Sé em duas passagens do Landsat 8. Ela usa a temperatura de superfície de nível 2 publicada pelo USGS. A CLI pode importar esses recortes e também tem um fluxo separado para calcular LST a partir de cenas de nível 1. O [guia de acesso ao USGS](docs/acesso-usgs.md) mostra como criar a conta, solicitar permissão e navegar no EarthExplorer para baixar uma cena.
+
+### Gerar o mapa real pela CLI
+
+Com o pacote instalado, execute na raiz do projeto. A **entrada** é um GeoTIFF do entorno do Ibirapuera com temperaturas da superfície de uma passagem do Landsat 8 em **2 de setembro de 2025**. A **saída** é `output/ibirapuera-real-cli/lst_temperature.png`.
+
+```bash
+.venv/bin/uhi-analyzer \
+  --temperature-geotiff examples/sao-paulo-landsat/2025-09-02-ibirapuera.tif \
+  --area-name "Ibirapuera, São Paulo" \
+  --output-dir output/ibirapuera-real-cli
+```
+
+A execução verificada processou **20.850 pixels válidos** e encontrou uma média de **28,39 °C** na superfície. A CLI lê as temperaturas em Celsius já armazenadas no arquivo, sem rede, token ou MCP. [Como recortar e interpretar o mapa](docs/execucao-local.md#usar-um-geotiff-real-de-temperatura)
+
+[Assista à demonstração narrada do Ibirapuera (MP4, 1 min 16 s)](docs/videos/demo-ibirapuera-cli-real.mp4). O vídeo mostra o GeoTIFF de entrada, o comando e como ler a legenda do mapa gerado.
 
 ## Executar a demonstração
 
@@ -56,7 +71,8 @@ Os dois comandos usam o mesmo retângulo no entorno do Parque Ibirapuera, em Sã
 | O que você quer rodar | O que precisa |
 | --- | --- |
 | Demonstração disponível hoje | Python e dependências instaladas. A cena é sintética e a execução é offline. |
-| Temperatura com Landsat real | Python e dependências, internet para o LandsatLook e conta USGS ERS com `USGS_TOKEN`. A pesquisa pode usar `geo-stac` ou o cliente STAC direto. A leitura dos pixels usa Rasterio/GDAL. |
+| Importar temperaturas Landsat reais de nível 2 | Python, dependências instaladas e um GeoTIFF local com temperaturas já em Celsius. |
+| Calcular temperatura com Landsat de nível 1 | Python e dependências, internet para o LandsatLook e conta USGS ERS com `USGS_TOKEN`. A pesquisa pode usar `geo-stac` ou o cliente STAC direto. A leitura dos pixels usa Rasterio/GDAL. |
 | Análise geoespacial completa, após integração | Os mesmos dados Landsat, uma fonte de uso do solo do OSM via `geo-vector` ou Overpass, e as dependências locais de processamento e H3. O plano inclui mapas, GeoJSON e relatório. |
 | Similaridade global, após implementação | Embeddings compatíveis e um índice de referência com cobertura global. Um ambiente hospedado pode exigir credenciais e ter custos próprios. |
 
@@ -64,6 +80,7 @@ Os dois comandos usam o mesmo retângulo no entorno do Parque Ibirapuera, em Sã
 
 | Funcionalidade prevista | Estado atual | Para concluir |
 | --- | --- | --- |
+| Importar e mapear temperatura de nível 2 | GeoTIFFs reais já em Celsius geram PNG, GeoTIFF e resumo sem rede. Verificado no Ibirapuera. | A entrada exige um GeoTIFF de temperatura já convertido e georreferenciado. |
 | Selecionar cena e calcular LST | A CLI produz PNG, GeoTIFF, resumo e log. A sonda encontrou uma cena real via MCP. | Validar o download autenticado do MTL e dos pixels e executar o cálculo sobre a cena real. |
 | Cruzar a temperatura com uso do solo | Adaptadores MCP e Overpass e módulo de uso do solo com testes locais. | Validar a consulta real e chamar o módulo pela CLI. |
 | Detectar ilhas de calor em H3 | Agregação, limiar e agrupamento de células vizinhas implementados e testados como módulo. | Integrar à CLI, verificar com dados reais e exportar o mapa H3 e as ilhas em GeoJSON. |

@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from urban_heat_island import __version__
-from urban_heat_island.aoi import AreaDefinition, resolve_area
+from urban_heat_island.aoi import AreaDefinition, area_from_bbox, resolve_area
 from urban_heat_island.config import (
     CREDENTIAL_ENV_NAMES,
     AppConfig,
@@ -35,6 +35,7 @@ from urban_heat_island.constants import (
 )
 from urban_heat_island.context import RunContext
 from urban_heat_island.errors import PipelineStageError
+from urban_heat_island.local_temperature import LocalTemperature
 from urban_heat_island.lst import LstCalculator, LstRaster
 from urban_heat_island.outcome import (
     EXIT_STAGE_FAILURE,
@@ -55,7 +56,8 @@ codigos de saida:
   2  uso invalido ou area invalida; nada e gravado
   3  reservado a execucao parcial de uma etapa futura (nao usado nesta versao)
 
-credenciais: execucao real exige USGS_TOKEN no arquivo .env (veja .env.example).
+credenciais: a busca e leitura de uma cena Landsat Level-1 exigem USGS_TOKEN.
+--temperature-geotiff importa temperaturas em Celsius, sem rede nem credenciais.
 --demo-synthetic gera dados SINTETICOS locais, sem rede nem credencial; toda saida e rotulada
 '{SYNTHETIC_LABEL}'.
 """
@@ -88,7 +90,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--output-dir", metavar="DIRETORIO", help="pasta de saida (padrao: ./output)"
     )
-    parser.add_argument(
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument(
+        "--temperature-geotiff",
+        type=Path,
+        metavar="ARQUIVO",
+        help="GeoTIFF local de temperatura da superfície em Celsius",
+    )
+    parser.add_argument("--area-name", help="nome da área no mapa de um GeoTIFF local")
+    inputs.add_argument(
         "--demo-synthetic",
         action="store_true",
         help=f"demonstracao local com dados SINTETICOS rotulados '{SYNTHETIC_LABEL}' "
@@ -204,13 +214,29 @@ def run(
 ) -> int:
     demo = bool(args.demo_synthetic)
     handler: logging.Handler | None = None
+    local: LocalTemperature | None = None
     try:
         # Fase 1: uso e area. Qualquer rejeicao aqui sai com 2 e nao grava nada (BR5.6).
         check_startup_environment(environ)
         config = load_config(_cli_overrides(args), Path(args.config) if args.config else None)
         configure_logging(config.log_level)
+        if args.area_name and args.temperature_geotiff is None:
+            raise PipelineStageError(
+                "aoi", "validation", "--area-name exige --temperature-geotiff."
+            )
         credentials: Mapping[str, SensitiveValue] = {}
-        if demo:
+        if args.temperature_geotiff is not None:
+            if args.reference_date is not None:
+                raise PipelineStageError(
+                    "aoi", "validation", "--reference-date só se aplica à busca de cenas."
+                )
+            local = LocalTemperature.open(args.temperature_geotiff, args.area_name)
+            ctx = RunContext(
+                config=config.to_mapping(),
+                timeout_policy=config.timeout_policy,
+                retry_policy=config.retry_policy,
+            )
+        elif demo:
             from urban_heat_island.demo_synthetic import build_demo_context
 
             ctx = build_demo_context(config)
@@ -218,7 +244,11 @@ def run(
             credentials = load_credentials(config.env_file, environ)
             ctx = context_factory(config, credentials)
         with ctx.step("aoi"):
-            area = resolve_area(config)
+            area = (
+                area_from_bbox(local.bbox, "local_raster")
+                if local is not None and config.area_origin == "default"
+                else resolve_area(config)
+            )
     except PipelineStageError as exc:
         _report_error(exc)
         _finish_logging(None)
@@ -242,7 +272,17 @@ def run(
         print(f"*** {SYNTHETIC_LABEL} ***", file=sys.stderr)
 
     reference = config.reference_date or ctx.now().date()
-    scene, lst, failure = _run_stages(ctx, config, area, credentials, reference, demo)
+    if local is None:
+        scene, lst, failure = _run_stages(ctx, config, area, credentials, reference, demo)
+    else:
+        scene, lst, failure = None, None, None
+        ctx.logger.info("GeoTIFF de entrada: %s", local.path)
+        try:
+            with ctx.step("lst"):
+                clip_area = None if area.origin == "local_raster" else area
+                lst = local.read(clip_area, ctx, config.output_dir / "work")
+        except PipelineStageError as exc:
+            failure = exc
     outcome: ExecutionOutcome = decide_outcome(
         failed_stage=None if failure is None else failure.stage,
         valid_pixel_count=None if lst is None else lst.valid_pixel_count,
@@ -254,12 +294,13 @@ def run(
                 outcome=outcome,
                 ctx=ctx,
                 area=area,
-                reference_date=reference,
-                windows=search_windows(reference),
+                reference_date=reference if local is None else None,
+                windows=search_windows(reference) if local is None else None,
                 scene=scene,
                 lst=lst,
                 failure=failure,
                 data_origin=origin,
+                local=local,
             )
     except PipelineStageError as exc:
         if failure is not None:
