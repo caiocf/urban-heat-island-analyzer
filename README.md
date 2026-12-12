@@ -101,4 +101,6 @@ Os servidores MCP estudados vêm do [Geospatial Kiro Power Pack da AWS Samples](
 
 O Power Pack também oferece o MCP `geo-weather-climate`, que consulta observações de **temperatura e precipitação** em fontes como Open-Meteo e NOAA/NWS. Esses dados poderiam contextualizar uma cena térmica, por exemplo, mostrando a temperatura do ar ou a precipitação observada na região. Essa capacidade pertence ao Power Pack e está fora do fluxo implementado neste analisador. [Catálogo do Power Pack](https://github.com/aws-samples/sample-geospatial-kiro-power-pack#readme)
 
+Para conhecer a metodologia, as fases, a instalação e a comparação com Specs do Kiro, veja o [guia do AI-DLC](docs/ai-dlc/).
+
 Os arquivos de workflow versionados em `.kiro/` vêm do [AI-DLC Workflows](https://github.com/awslabs/aidlc-workflows), distribuído sob MIT-0. O setup gera o `mcp.json` específico de cada máquina.
