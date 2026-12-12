@@ -27,6 +27,22 @@ python3.12 -m venv .venv
 
 Para instalar também o Power Pack e gerar a configuração dos MCPs automaticamente, consulte o [setup automatizado](docs/execucao-local.md#setup-automatizado).
 
+### Escolher a área de análise
+
+A CLI recebe a área por parâmetros. Sem informar uma área, ela usa uma área padrão em Denver. Escolha uma das duas opções abaixo para testar outra área.
+
+```bash
+# Retângulo em graus WGS84, na ordem oeste sul leste norte
+.venv/bin/uhi-analyzer --demo-synthetic \
+  --bbox -46.675 -23.605 -46.635 -23.565 --output-dir output/demo-bbox
+
+# Polígono definido em um arquivo GeoJSON
+.venv/bin/uhi-analyzer --demo-synthetic \
+  --geojson docs/area-exemplo.geojson --output-dir output/demo-geojson
+```
+
+Os dois comandos usam o mesmo retângulo no entorno do Parque Ibirapuera, em São Paulo, e geram mapas com temperaturas sintéticas. Trocar a área muda o recorte da demonstração. Para obter temperaturas observadas pelo Landsat, siga a [configuração de acesso real](docs/execucao-local.md#3-validar-com-landsat-real).
+
 ## O projeto precisa de IA para rodar?
 
 **O fluxo de temperatura e detecção usa cálculo geoespacial.** Ler as bandas Landsat, calcular a LST, cruzar com o OpenStreetMap, agregar em H3 e agrupar células quentes são operações executadas por código. Kiro e AI-DLC foram usados no desenvolvimento. Os MCPs funcionam como adaptadores para ferramentas e serviços. Eles podem ser usados pela CLI sem abrir um chat.

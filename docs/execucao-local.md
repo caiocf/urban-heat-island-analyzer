@@ -17,6 +17,20 @@ python3.12 -m venv .venv
 
 Abra `output/demo-synthetic/lst_temperature.png`. Confira também `run_summary.md`, `run.log` e o GeoTIFF em `work/<run_id>/`. O resultado esperado é código de saída `0`, origem `synthetic` no resumo e o aviso de dados sintéticos no mapa. Após a instalação, esta etapa roda offline e dispensa contas, tokens e servidores MCP.
 
+### Escolher a área de análise
+
+Informe a área no comando com **uma** das opções. Para `--bbox`, use quatro coordenadas em graus WGS84 na ordem oeste, sul, leste, norte. Para `--geojson`, passe o caminho de um arquivo com um polígono. Dentro do GeoJSON, cada ponto usa a ordem **longitude, latitude**. Se você omitir as duas opções, a CLI usa a área padrão de Denver.
+
+```bash
+.venv/bin/uhi-analyzer --demo-synthetic \
+  --bbox -46.675 -23.605 -46.635 -23.565 --output-dir output/demo-bbox
+
+.venv/bin/uhi-analyzer --demo-synthetic \
+  --geojson docs/area-exemplo.geojson --output-dir output/demo-geojson
+```
+
+O [GeoJSON de exemplo](area-exemplo.geojson) descreve o mesmo retângulo no entorno do Parque Ibirapuera, em São Paulo. Esse recorte é uma área de demonstração e as temperaturas são geradas pelo modo sintético. [Referência de localização](https://memorialdaresistenciasp.org.br/lugares/parque-do-ibirapuera/) Cada comando grava seu mapa `lst_temperature.png` e o resumo no diretório informado. Se você instalou com o setup automatizado, use `output/setup-local/analyzer/bin/uhi-analyzer` no lugar de `.venv/bin/uhi-analyzer`.
+
 ```bash
 .venv/bin/python -m pytest -m "not integration" -p no:cacheprovider
 ```
