@@ -94,7 +94,7 @@ Para comparar os dois fluxos, veja também o [diagrama da arquitetura do projeto
 | --- | --- |
 | Demonstração disponível hoje | Python e dependências instaladas. A cena é sintética e a execução é offline. |
 | Importar temperaturas Landsat reais de nível 2 | Python, dependências instaladas e um GeoTIFF local com temperaturas já em Celsius. |
-| Calcular temperatura com Landsat de nível 1 | Python e dependências, internet para o LandsatLook e conta USGS ERS com `USGS_TOKEN`. A pesquisa pode usar `geo-stac` ou o cliente STAC direto. A leitura dos pixels usa Rasterio/GDAL. |
+| Calcular temperatura com Landsat de nível 1 | O cálculo está implementado e a pesquisa já foi validada via `geo-stac`. O fluxo remoto ainda depende de um caminho de download autenticado confirmado. |
 | Análise geoespacial completa, após integração | Os mesmos dados Landsat, uma fonte de uso do solo do OSM via `geo-vector` ou Overpass, e as dependências locais de processamento e H3. O plano inclui mapas, GeoJSON e relatório. |
 | Similaridade global, após implementação | Embeddings compatíveis e um índice de referência com cobertura global. Um ambiente hospedado pode exigir credenciais e ter custos próprios. |
 

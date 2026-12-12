@@ -111,25 +111,30 @@ As opções hospedadas da tabela pertencem ao Power Pack e não foram implementa
 
 Veja o [passo a passo ilustrado de conta ERS, acesso M2M e download manual no EarthExplorer](acesso-usgs.md).
 
-**Validação pendente.** A sonda encontrou uma cena no catálogo público via `geo-stac`. O token foi gerado e autenticou na API M2M. O download autenticado do MTL e dos pixels pela CLI segue sem validação. O passo a passo abaixo descreve o fluxo que o código espera.
+**Resultado da validação de nível 1.** A sonda encontrou uma cena no catálogo público via `geo-stac`. Ao enviar o token de aplicação diretamente ao arquivo MTL no LandsatLook, o servidor redirecionou para o login. O mesmo token autenticou no endpoint oficial da API M2M em um teste separado, mas a conta ainda não tinha permissão de download. Para gerar um mapa real hoje, use o [GeoTIFF de nível 2 do Ibirapuera](#usar-um-geotiff-real-de-temperatura).
 
-1. Crie sua conta no [cadastro do USGS EROS Registration System](https://ers.cr.usgs.gov/register). Entre no [portal ERS](https://ers.cr.usgs.gov/) e procure **Access Tokens** para gerar um **Application Token**. A documentação oficial do token descreve o uso na API M2M. A aceitação desse token como Bearer nos ativos do LandsatLook é o que a sonda deste projeto ainda precisa verificar. [Documentação do token USGS](https://www.usgs.gov/media/files/m2m-application-token-documentation)
+1. Crie sua conta no [cadastro do USGS EROS Registration System](https://ers.cr.usgs.gov/register). Entre no [portal ERS](https://ers.cr.usgs.gov/) e gere um **Application Token** na seção **Application Tokens**. O USGS documenta o envio desse token ao endpoint `login-token` da API M2M. A sonda atual testa separadamente a hipótese de uso como Bearer no LandsatLook. [Documentação do token USGS](https://www.usgs.gov/media/files/m2m-application-token-documentation)
 2. Na raiz do analisador, se ainda não existir um `.env`, execute `cp .env.example .env`. Abra `.env` localmente e preencha a linha abaixo com o valor gerado. O arquivo que vai ao GitHub é o [modelo sem credencial](../.env.example). O `.gitignore` exclui o `.env` local.
 
    ```dotenv
    USGS_TOKEN=cole_aqui_o_token_gerado_no_ERS
    ```
 
-3. Use o TOML gerado pelo setup e rode a sonda. Se preferiu o backend direto, substitua o caminho do TOML e use o Python da sua instalação. Prossiga para a CLI se ela confirmar acesso aos metadados e aos pixels.
+3. Para repetir o teste direto do LandsatLook, rode a sonda com o TOML gerado. Se preferiu o backend STAC direto, use o TOML e o Python da sua instalação.
 
 ```bash
 output/setup-local/analyzer/bin/python -m urban_heat_island.probe --config output/setup-local/mcp.toml
+```
+
+Se a sonda confirmar a leitura dos coeficientes MTL e da janela de 16 × 16 pixels, execute a CLI sobre uma área da cena.
+
+```bash
 output/setup-local/analyzer/bin/uhi-analyzer --config output/setup-local/mcp.toml \
   --bbox -105.00 39.74 -104.96 39.78 --reference-date 2026-12-11 \
   --output-dir output/landsat-real
 ```
 
-A sonda deve localizar uma cena, ler os coeficientes MTL e baixar uma janela de 16 × 16 pixels. Um redirecionamento para login indica que o acesso aos ativos ainda precisa ser resolvido. Se nenhuma cena atender à cobertura e ao limite de nuvens, confira a área e a data de referência. A integração Landsat autenticada segue pendente de validação.
+Se a sonda redirecionar para o login, use o diagnóstico M2M abaixo para verificar separadamente a credencial e a permissão de download. Se a CLI não encontrar uma cena elegível, confira a área, a data de referência e os critérios de cobertura e nuvens.
 
 ### Referências para evoluir as integrações
 
