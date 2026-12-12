@@ -4,17 +4,6 @@ Quais superfícies de uma cidade ficam mais quentes em uma imagem de satélite? 
 
 Uma prefeitura poderia usar o mapa para localizar trechos quentes perto de escolas, cruzá-los com a cobertura do solo e priorizar vistorias para avaliar sombra e arborização. A LST mede a temperatura de superfícies como telhados, asfalto e vegetação. Uma avaliação da exposição das pessoas ao calor também precisa considerar temperatura do ar e condições de sombra. O método atual favorece comparações dentro da mesma cena e ainda carece de validação de campo.
 
-## O que foi demonstrado
-
-| Pergunta | Resposta |
-| --- | --- |
-| Qual foi o teste? | Executamos a CLI em modo sintético, com uma cena gerada localmente. |
-| Por que testar assim? | Para verificar se o cálculo de temperatura e a exportação funcionam sem depender de credenciais, servidores ou dados de satélite. |
-| Qual era o resultado esperado? | Código de saída `0` e quatro saídas identificadas como sintéticas: mapa PNG, raster GeoTIFF, resumo e log. |
-| O que aconteceu? | A execução terminou com código `0`, processou 1.229.923 pixels válidos e gerou os quatro arquivos. |
-
-![Mapa de temperatura gerado pela demonstração com dados sintéticos](docs/demo-sintetica.png)
-
 ## Amostra com dados Landsat reais
 
 A [amostra de São Paulo](examples/sao-paulo-landsat/) compara Ibirapuera, Paulista e Sé em duas passagens do Landsat 8. Ela usa a temperatura de superfície de nível 2 publicada pelo USGS. A CLI pode importar esses recortes e também tem um fluxo separado para calcular LST a partir de cenas de nível 1. O [guia de acesso ao USGS](docs/acesso-usgs.md) mostra como criar a conta, solicitar permissão e navegar no EarthExplorer para baixar uma cena.
@@ -32,9 +21,11 @@ Com o pacote instalado, execute na raiz do projeto. A **entrada** é um GeoTIFF 
 
 A execução verificada processou **20.850 pixels válidos** e encontrou uma média de **28,39 °C** na superfície. A CLI lê as temperaturas em Celsius já armazenadas no arquivo, sem rede, token ou MCP. [Como recortar e interpretar o mapa](docs/execucao-local.md#usar-um-geotiff-real-de-temperatura)
 
+![Mapa de temperatura da superfície do entorno do Ibirapuera, São Paulo, em 2 de setembro de 2025, gerado pela CLI com dados Landsat 8 de nível 2](docs/ibirapuera-temperatura-real.png)
+
 [Assista à demonstração narrada do Ibirapuera (MP4, 1 min 16 s)](docs/videos/demo-ibirapuera-cli-real.mp4). O vídeo mostra o GeoTIFF de entrada, o comando e como ler a legenda do mapa gerado.
 
-## Executar a demonstração
+## Executar a demonstração sintética
 
 Na raiz do projeto, com Python 3.12 instalado, use os comandos abaixo no macOS, Linux ou WSL. Depois da instalação, a demonstração roda offline e grava o mapa em `output/demo-synthetic/lst_temperature.png`.
 
@@ -45,6 +36,17 @@ python3.12 -m venv .venv
 ```
 
 Para instalar também o Power Pack e gerar a configuração dos MCPs automaticamente, consulte o [setup automatizado](docs/execucao-local.md#setup-automatizado).
+
+### Resultado da demonstração sintética
+
+| Pergunta | Resposta |
+| --- | --- |
+| Qual foi o teste? | Executamos a CLI em modo sintético, com uma cena gerada localmente. |
+| Por que testar assim? | Para verificar se o cálculo de temperatura e a exportação funcionam sem depender de credenciais, servidores ou dados de satélite. |
+| Qual era o resultado esperado? | Código de saída `0` e quatro saídas identificadas como sintéticas: mapa PNG, raster GeoTIFF, resumo e log. |
+| O que aconteceu? | A execução terminou com código `0`, processou 1.229.923 pixels válidos e gerou os quatro arquivos. |
+
+![Mapa de temperatura gerado pela demonstração com dados sintéticos](docs/demo-sintetica.png)
 
 ### Escolher a área de análise
 
